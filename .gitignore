@@ -23,3 +23,6 @@ api/samples/
 *.iml
 .DS_Store
 *.log
+
+# Release builds (published on GitHub Releases)
+**/app/release/
