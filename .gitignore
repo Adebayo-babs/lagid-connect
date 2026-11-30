@@ -26,3 +26,6 @@ api/samples/
 
 # Release builds (published on GitHub Releases)
 **/app/release/
+
+# Release builds (published on GitHub Releases)
+**/app/release/
