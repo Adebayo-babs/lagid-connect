@@ -9,20 +9,28 @@ export default function LoginPage() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
-  async function submit(e) {
-    e.preventDefault();
+  async function signIn(url, body) {
     setBusy(true);
     setError('');
-    const res = await fetch('/api/session', {
+    const res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ key }),
+      body: JSON.stringify(body || {}),
     });
     const data = await res.json().catch(() => ({}));
     setBusy(false);
     if (!res.ok) return setError(data.error || 'Sign-in failed');
     router.replace('/');
     router.refresh();
+  }
+
+  function submit(e) {
+    e.preventDefault();
+    signIn('/api/session', { key });
+  }
+
+  function tryDemo() {
+    signIn('/api/session/demo');
   }
 
   return (
@@ -49,8 +57,20 @@ export default function LoginPage() {
         <button className="btn" type="submit" disabled={busy || !key}>
           {busy ? 'Checking…' : 'Sign in'}
         </button>
+        <div className="muted small" style={{ textAlign: 'center' }}>
+          or
+        </div>
+        <button
+          className="btn ghost"
+          type="button"
+          onClick={tryDemo}
+          disabled={busy}
+        >
+          Try the demo business (Ikeja Heights Estate)
+        </button>
         <p className="muted small">
-          Get a key with <code>npm run key</code> in the API folder.
+          No key needed for the demo. The first sign-in can take
+          up to a minute while the API wakes up.
         </p>
       </form>
     </div>
