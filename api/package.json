@@ -16,7 +16,8 @@
     "seed": "node scripts/seed.js",
     "demo": "node scripts/demo-flow.js",
     "ask": "node scripts/send-request.js",
-    "key": "node scripts/new-key.js"
+    "key": "node scripts/new-key.js",
+    "reset": "node scripts/reset-demo.js"
   },
   "dependencies": {
     "cors": "^2.8.5",

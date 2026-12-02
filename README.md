@@ -25,7 +25,8 @@ replayed, and the gate matches their face live.
 | Business Console | https://lagid-connect.vercel.app |
 | Tenancy showcase | https://lagid-connect.vercel.app/showcase/ikeja-heights |
 | Gate Monitor | https://lagid-connect-api.onrender.com/gate |
-| Android apps | See Releases (LagID Wallet, LagID Gate) |
+| Demo video | https://www.loom.com/share/700b9f9f424844e18de9ad0b8ef50cdf |
+| Android apps | [v1.0 release](https://github.com/Adebayo-babs/lagid-connect/releases/tag/v1.0): `lagid-wallet-v1.0.apk`, `lagid-gate-v1.0.apk` |
 
 The API runs on Render's free plan, so the first request after a quiet
 spell can take up to a minute while it wakes up.
